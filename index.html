@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#3f4a2f"/>
+  <title>Duck Hunter</title>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="icon" href="icon.svg"/>
+  <link rel="apple-touch-icon" href="icon.svg"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Waterfowl Hunting Assistant</div>
+      <h1>Duck Hunter</h1>
+    </div>
+    <button class="ghost" id="clearBtn">Clear Hunt</button>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <h2>Choose your hunt state</h2>
+        <p>Select the state you want to research or hunt in. Plan a hunt, start a hunt, and harvest logs will use this state as the starting point.</p>
+        <div class="notice">Always verify current state/federal regulations before hunting.</div>
+      </div>
+
+      <div class="card state-picker">
+        <label for="homeState">Hunting State</label>
+        <select id="homeState"></select>
+        <p id="stateStatus" class="small muted"></p>
+      </div>
+
+      <div class="grid">
+        <button class="primary" data-nav="plan">Plan a Hunt</button>
+        <button class="primary dark" data-nav="hunt">Start Duck Hunt</button>
+        <button class="secondary" data-nav="log">My Harvest Log</button>
+      </div>
+
+      <div class="card">
+        <h3 id="homeStateTitle">State Overview</h3>
+        <div id="homeStateOverview"></div>
+      </div>
+    </section>
+
+    <section id="plan" class="screen">
+      <button class="back" data-nav="home">← Home</button>
+      <h2>Plan a Hunt</h2>
+      <p class="muted">Research seasons for your selected state.</p>
+
+      <div class="selected-pill" id="planSelectedState"></div>
+
+      <label>Zone / Rule Package</label>
+      <select id="planZone"></select>
+
+      <label>Date</label>
+      <input id="planDate" type="date"/>
+
+      <button class="primary" id="planBtn">Check Season</button>
+      <div id="planResults" class="results"></div>
+    </section>
+
+    <section id="hunt" class="screen">
+      <button class="back" data-nav="home">← Home</button>
+      <h2>Start Duck Hunt</h2>
+      <p class="muted">Start with your selected state, then use GPS or manually choose a zone/rule package.</p>
+
+      <div class="selected-pill" id="huntSelectedState"></div>
+
+      <button class="primary" id="gpsBtn">Use Phone GPS</button>
+
+      <div class="card">
+        <h3>Manual Zone Override</h3>
+        <label>Zone / Rule Package</label>
+        <select id="huntZone"></select>
+        <button class="secondary" id="manualStartBtn">Start Hunt</button>
+      </div>
+
+      <div id="huntResults" class="results"></div>
+
+      <div id="harvestBox" class="card hidden">
+        <h3>Log Harvest</h3>
+        <label>Species</label>
+        <select id="speciesSelect"></select>
+        <label>Sex / Type</label>
+        <select id="sexSelect">
+          <option value="unknown">Unknown / N/A</option>
+          <option value="drake">Drake / Male</option>
+          <option value="hen">Hen / Female</option>
+        </select>
+        <label>Notes</label>
+        <textarea id="harvestNotes" placeholder="Optional notes: band, blind, weather, decoy setup, etc."></textarea>
+        <button class="primary dark" id="addHarvestBtn">Add Harvest</button>
+      </div>
+    </section>
+
+    <section id="log" class="screen">
+      <button class="back" data-nav="home">← Home</button>
+      <h2>My Harvest Log</h2>
+      <div class="selected-pill" id="logSelectedState"></div>
+      <button class="secondary" id="exportBtn">Export JSON</button>
+      <div id="logResults" class="results"></div>
+    </section>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
